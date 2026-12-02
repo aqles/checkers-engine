@@ -14,11 +14,13 @@ of Python" bounty. It plays the house ladder through the env at
 - Bitboards over the 32 dark squares, with a bitboard capture pre-check so
   quiet positions skip the jump scan; multi-jumps are enumerated with
   memoisation on `(square, taken)` so no jump state is explored twice.
-- Negamax alpha-beta with iterative deepening to a **fixed node budget**
-  (never a clock, so replays play the same moves), transposition table,
-  killers, history ordering, and capture extension past depth 0.
+- Negamax alpha-beta with PVS and iterative deepening to a **fixed node
+  budget** (never a clock, so replays play the same moves), transposition
+  table, killers, history ordering, and capture extension past depth 0.
 - Evaluation: material (man 100, king 300), piece-square tables for
-  advancement, centre and back-rank guard, and a trade bonus when ahead.
+  advancement, centre and back-rank guard, a trade bonus when ahead, a
+  cheap bit-count mobility term (no move lists), a tempo term when ahead,
+  and repetition detection (a repeated position scores as a draw).
 - The node budget scales with the endgame (fewer pieces, faster nodes and
   sharper tactics, so it spends more there); the opening stays cheap to fit
   the trial's 360-second clock.
